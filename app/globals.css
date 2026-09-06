@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf5ec;
+  --foreground: #2c2430;
+  --muted: #6e6579;
+  --accent: #ff6f5e;
+  --accent-hover: #f05a48;
+  --border: #ece1d2;
+  --success: #2fa37b;
+  --danger: #e5484d;
+  --violet: #8b7cf6;
+  --violet-hover: #7a6ae6;
+
+  /* Meeting room: twilight surfaces (always deep, independent of OS theme) */
+  --room-bg: #171330;
+  --room-panel: #1e183e;
+  --tile-from: #2e2757;
+  --tile-to: #201a49;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-violet: var(--violet);
+  --color-violet-hover: var(--violet-hover);
+  --color-room-bg: var(--room-bg);
+  --color-room-panel: var(--room-panel);
+  --color-tile-from: var(--tile-from);
+  --color-tile-to: var(--tile-to);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171230;
+    --foreground: #f4f0ff;
+    --muted: #a99fc6;
+    --border: #2e2752;
+    --accent: #ff7a66;
+    --accent-hover: #ff5f48;
+    --success: #34d399;
+    --danger: #f87171;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes fm-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fm-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.4);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

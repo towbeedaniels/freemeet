@@ -1,0 +1,18 @@
+{
+  "_description": "Ship Studio project metadata. Auto-generated - safe to delete if needed, will be recreated.",
+  "schema_version": 3,
+  "publish": {
+    "staging": null,
+    "production": null
+  },
+  "last_opened": 1788701965641,
+  "terminal_state": {
+    "tabs": [
+      {
+        "agent_id": "opencode",
+        "session_id": "34d1c5ae-c846-4268-8dbe-58dfc4d140fc"
+      }
+    ],
+    "active_tab_index": 0
+  }
+}
