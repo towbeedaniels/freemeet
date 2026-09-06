@@ -208,6 +208,27 @@ function MeetingContent({ roomName }: CustomMeetingRoomProps) {
     selfMicToggleAt.current = performance.now();
   }
 
+  const flipCamera = useCallback(async () => {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const cameras = devices.filter((d) => d.kind === "videoinput");
+      if (cameras.length < 2) {
+        showToast("info", "No other camera available on this device");
+        return;
+      }
+      const current = room.getActiveDevice("videoinput");
+      const idx = Math.max(
+        cameras.findIndex((c) => c.deviceId === current),
+        0
+      );
+      const next = cameras[(idx + 1) % cameras.length];
+      const ok = await room.switchActiveDevice("videoinput", next.deviceId);
+      if (!ok) showToast("error", "Could not switch camera");
+    } catch {
+      showToast("error", "Could not switch camera");
+    }
+  }, [room, showToast]);
+
   function openChat() {
     clearUnread();
     setShowChat(true);
@@ -335,6 +356,7 @@ function MeetingContent({ roomName }: CustomMeetingRoomProps) {
           onLeave={leaveRoom}
           onReact={sendReaction}
           onUserMicToggle={onUserMicToggle}
+          onFlipCamera={flipCamera}
           participantCount={participants.length}
           isHost={isHost}
           roomLocked={roomLocked}

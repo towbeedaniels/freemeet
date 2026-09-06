@@ -52,7 +52,7 @@
 - **CustomMeetingRoom** — video grid + chat/participants panels + lock handling + reactions + chat unread badge
 - **MeetingTile** — one participant's tile; click to spotlight them, shows a 👍 pop-up on reactions
 - **VideoTile** — one participant's video feed. Shows the person's initials (OD, BT…) as a placeholder when their camera is off; a green mic icon when their mic is on and a red one with a slash when muted; a name chip; and an "initials + Camera off" badge on a screen-share tile when the presenter's camera is off
-- **ControlBar** — mic, camera, screen share, 👍 reaction, share link, lock (host), participants, chat, leave. The chat button shows a coral badge (cap "9+") when there are unread messages
+- **ControlBar** — mic, camera, flip camera (front/back), screen share, 👍 reaction, share link, lock (host), participants, chat, leave. The chat button shows a coral badge (cap "9+") when there are unread messages
 - **ChatPanel** — real-time in-meeting text chat (LiveKit data channel); opening it clears the unread badge. Shows small system notices when a participant joins or leaves
 - **ParticipantPanel** — participant list with speaking indicator + host controls
 - **PasscodeModal** — set/remove the room passcode (host only)
@@ -78,6 +78,7 @@ Located in `.env.local`:
 - `NEXT_PUBLIC_APP_URL` — app base URL
 
 ## Recent Changes
+- 2026-09-06: Added a flip camera button (front/back) in the control bar — lets phone/mobile users switch between cameras on any device with 2+ cameras
 - 2026-09-06: Chat box now shows a notice when a participant joins or leaves the meeting
 - 2026-09-06: Chat now works reliably and survives closing/reopening the panel; the chat button shows a coral unread badge (cap "9+") while the panel is closed
 - 2026-09-06: Mic status now shows on every tile — green icon when on, red slashed icon when muted (was reading the camera's mute state)

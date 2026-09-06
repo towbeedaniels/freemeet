@@ -13,6 +13,7 @@ interface ControlBarProps {
   onLeave: () => void;
   onReact: () => void;
   onUserMicToggle: () => void;
+  onFlipCamera: () => void;
   participantCount: number;
   isHost: boolean;
   roomLocked: boolean;
@@ -34,6 +35,20 @@ function CamIcon({ off }: { off: boolean }) {
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
       {off && <line x1="3" y1="3" x2="21" y2="21" />}
+    </svg>
+  );
+}
+
+function FlipIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="8.5" width="16" height="10" rx="1.6" />
+      <path d="M8 8.5l1.2-1.8a.8.8 0 01.7-.4h4.2a.8.8 0 01.7.4L16 8.5" />
+      <circle cx="12" cy="13" r="2.9" />
+      <path d="M5.5 5.8a8.2 8.2 0 0111.2-2" />
+      <path d="M17.2 2.4l.5 1.9-1.7.9" />
+      <path d="M18.5 20.2a8.2 8.2 0 01-11.2 2" />
+      <path d="M6.8 23.6l-.5-1.9 1.7-.9" />
     </svg>
   );
 }
@@ -92,6 +107,7 @@ export default function ControlBar({
   onLeave,
   onReact,
   onUserMicToggle,
+  onFlipCamera,
   participantCount,
   isHost,
   roomLocked,
@@ -141,6 +157,14 @@ export default function ControlBar({
         title={isCameraEnabled ? "Turn off camera" : "Turn on camera"}
       >
         <CamIcon off={!isCameraEnabled} />
+      </button>
+
+      <button
+        onClick={onFlipCamera}
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-all hover:scale-105 hover:bg-white/20"
+        title="Flip camera (front/back)"
+      >
+        <FlipIcon />
       </button>
 
       <button
