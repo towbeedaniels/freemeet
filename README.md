@@ -1,88 +1,58 @@
-# Static Marketing Site Starter
+# FreeMeet
 
-Build marketing sites with Claude Code. No coding required.
+**Free video meetings. No signup. No downloads. Just click and meet.**
+Live demo: [freemeet-silk.vercel.app](https://freemeet-silk.vercel.app)
 
-## What is this?
+Click “Start Instant Meeting”, get a room link, share it — guests enter their name and they are in. No accounts, no app installs.
 
-A Next.js template designed specifically for building marketing websites with Claude Code inside Ship Studio. Just describe what you want to build, and Claude handles all the code.
+## Features
 
-## Getting Started
+- **Instant rooms** — a unique link per meeting (`/room/[id]`); guests join from the browser
+- **Host controls, enforced on the server** — the first person in a room is the host; hosts can lock the room with a passcode, mute participants and kick them out (`POST /api/participant`, `POST /api/room`)
+- **In-meeting chat** over the LiveKit data channel, with unread badge and join/leave notices
+- **Reactions**, screen share, camera flip, spotlight-on-speaker tiles
+- **Clean exits** — `/left` screen (“You left” vs “You were removed by the host”)
 
-1. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## How it works
 
-2. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+1. Visitor clicks **Start Instant Meeting** → a room ID is generated and they enter a display name
+2. They share the link; guests opening it land in the same room and enter their name
+3. `POST /api/token` mints a LiveKit token (first person = host; passcode checked when locked), `GET /api/room` reports lock/host state
 
-3. **Open Claude Code and start building**
+## Tech stack
 
-   Just describe what you want:
-   - "Create a landing page for my coffee shop"
-   - "I need a portfolio site with a contact form"
-   - "Build a pricing page with three tiers"
+Next.js 16 · React 19 · Tailwind CSS 4 · [LiveKit](https://livekit.io) (WebRTC SFU, `@livekit/components-react`) — Space Grotesk + DM Sans, “Sunset Studio” palette.
 
-## Available Commands
+## Run it
 
-| Command | Description |
-|---------|-------------|
-| `/onboarding` | Set up a new project. Claude asks about your business and creates a personalized build plan. |
-| `/page-remake` | Rebuild from an example. Share a URL you like, and Claude creates something similar. |
-| `/sanity-cms` | Add editable content. When you want to update text yourself without touching code. |
-
-## How It Works
-
-1. **Start a conversation** - Just type what you want to build
-2. **Claude builds it** - All the code is handled for you
-3. **Refine together** - Ask for changes until it's perfect
-
-## Project Structure
-
-```
-app/
-├── layout.tsx       # Page wrapper (fonts, metadata)
-├── page.tsx         # Homepage
-├── globals.css      # Global styles
-└── [folders]/       # Other pages (about/, contact/, etc.)
-components/          # Reusable pieces
-public/              # Images and files
-```
-
-## Design Philosophy
-
-This starter follows **Human-First Design Principles**:
-
-- **Intentional** - Every design choice has a reason
-- **Distinctive** - Not a copy of common patterns
-- **Memorable** - Something visitors remember
-- **Human** - Warm and approachable
-
-## Documentation
-
-- **CLAUDE.md** - Instructions for Claude Code (how to build your site)
-- **SITE.md** - Your project documentation (created during onboarding)
-
-## Tech Stack
-
-- [Next.js 14+](https://nextjs.org/) - React framework
-- [Tailwind CSS](https://tailwindcss.com/) - Styling
-- [Google Fonts](https://fonts.google.com/) - Typography
-
-## Deploy
-
-Deploy to Vercel with one click:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
-
-Or deploy manually:
 ```bash
+npm install
+```
+
+Create `.env.local` with your LiveKit Cloud credentials (never commit these):
+
+```env
+LIVEKIT_URL=wss://<your-project>.livekit.cloud
+LIVEKIT_API_KEY=...
+LIVEKIT_API_SECRET=...
+```
+
+```bash
+npm run dev        # http://localhost:3000
 npm run build
-npm start
+npm run lint && npm run typecheck
+```
+
+## Project structure
+
+```
+app/            Homepage, /room/[id], /left, API routes (token, room, participant)
+components/     MeetingRoom, CustomMeetingRoom, ControlBar, ChatPanel,
+                ParticipantPanel, NameModal, PasscodeModal, MeetingTile, …
+lib/            Helpers (token/room logic)
+SITE.md         Product/brand documentation for this site
 ```
 
 ---
 
-Built for use with [Claude Code](https://claude.com/claude-code)
+Built by [Oluwatobi Daniels](https://github.com/towbeedaniels) · Lagos, Nigeria
